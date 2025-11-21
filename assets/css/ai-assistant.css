@@ -1,0 +1,433 @@
+/**
+ * AI 助手樣式
+ * 用於景點智能推薦功能
+ */
+
+.ai-assistant-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 2rem;
+    border-radius: 15px;
+    color: white;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+}
+
+.ai-assistant-section h3 {
+    color: white;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ai-assistant-section h3 i {
+    font-size: 1.5rem;
+}
+
+.ai-query-group {
+    margin-bottom: 1.5rem;
+}
+
+.ai-query-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: white;
+}
+
+.ai-query-group textarea {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    resize: vertical;
+    min-height: 80px;
+    transition: all 0.3s ease;
+}
+
+.ai-query-group textarea::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.ai-query-group textarea:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.ai-suggest-btn {
+    background: white;
+    color: #667eea;
+    font-weight: 600;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    width: 100%;
+    justify-content: center;
+}
+
+.ai-suggest-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.ai-suggest-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+#ai-loading {
+    text-align: center;
+    padding: 2rem;
+    color: white;
+    font-size: 1.1rem;
+}
+
+#ai-loading i {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+/* 建議結果區塊 */
+#ai-suggestions {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    margin-top: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+#ai-suggestions h4 {
+    color: var(--secondary-color);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.suggestions-actions {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.suggestions-actions button {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-accept-all {
+    background: var(--success-color);
+    color: white;
+}
+
+.btn-accept-all:hover {
+    background: #229954;
+    transform: translateY(-2px);
+}
+
+.btn-clear {
+    background: var(--light-color);
+    color: var(--dark-color);
+}
+
+.btn-clear:hover {
+    background: #dfe4ea;
+}
+
+/* 建議卡片 */
+.suggestion-card {
+    background: white;
+    border: 2px solid #e1e8ed;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.suggestion-card:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 8px 24px rgba(52, 152, 219, 0.15);
+    transform: translateY(-2px);
+}
+
+.suggestion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    gap: 1rem;
+}
+
+.suggestion-header h5 {
+    color: var(--secondary-color);
+    font-size: 1.2rem;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.suggestion-header h5 i {
+    color: var(--primary-color);
+}
+
+.category-badge {
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.category-badge.landmark {
+    background: #e74c3c;
+    color: white;
+}
+
+.category-badge.museum {
+    background: #9b59b6;
+    color: white;
+}
+
+.category-badge.food {
+    background: #f39c12;
+    color: white;
+}
+
+.category-badge.shopping {
+    background: #1abc9c;
+    color: white;
+}
+
+.category-badge.nature {
+    background: #27ae60;
+    color: white;
+}
+
+.suggestion-card .description {
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.suggestion-card .details {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.suggestion-card .details span {
+    color: #666;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.suggestion-card .details i {
+    color: var(--primary-color);
+}
+
+.suggestion-card .address {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.suggestion-card .address i {
+    color: var(--accent-color);
+    margin-top: 0.2rem;
+}
+
+.suggestion-card .highlights {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.suggestion-card .highlights strong {
+    color: var(--secondary-color);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.suggestion-card .highlights ul {
+    margin: 0;
+    padding-left: 1.5rem;
+}
+
+.suggestion-card .highlights li {
+    color: #555;
+    margin-bottom: 0.3rem;
+    line-height: 1.5;
+}
+
+.suggestion-card .tips {
+    background: #fff3cd;
+    padding: 0.8rem;
+    border-radius: 8px;
+    color: #856404;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.suggestion-card .tips i {
+    color: #ffc107;
+    margin-top: 0.1rem;
+}
+
+.suggestion-card .actions {
+    text-align: right;
+}
+
+.btn-add {
+    background: var(--primary-color);
+    color: white;
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-add:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+.no-results {
+    text-align: center;
+    padding: 3rem;
+    color: #999;
+    font-size: 1.1rem;
+}
+
+/* 通知訊息 */
+.notification {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-weight: 500;
+    animation: slideIn 0.3s ease-out;
+    z-index: 10000;
+    max-width: 400px;
+}
+
+.notification i {
+    font-size: 1.3rem;
+}
+
+.notification-success {
+    background: var(--success-color);
+    color: white;
+}
+
+.notification-error {
+    background: var(--accent-color);
+    color: white;
+}
+
+.notification-warning {
+    background: #f39c12;
+    color: white;
+}
+
+.notification-info {
+    background: var(--primary-color);
+    color: white;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+}
+
+/* 響應式設計 */
+@media (max-width: 768px) {
+    .ai-assistant-section {
+        padding: 1.5rem;
+    }
+
+    .suggestion-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .suggestion-card .details {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+
+    .suggestions-actions {
+        flex-direction: column;
+    }
+
+    .suggestions-actions button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .notification {
+        left: 1rem;
+        right: 1rem;
+        bottom: 1rem;
+    }
+}

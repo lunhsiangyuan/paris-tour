@@ -6,6 +6,7 @@
     <title>城市導覽 Portal | City Tour Portal</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/ai-assistant.css">
     <style>
         :root {
             --primary-color: #3498db;
@@ -321,6 +322,37 @@
         
         <div class="portal-card">
             <form id="cityForm">
+                <!-- AI 智能助手區塊 -->
+                <div class="ai-assistant-section">
+                    <h3><i class="fas fa-robot"></i> AI 智能助手</h3>
+                    <p style="margin-bottom: 1rem; opacity: 0.9;">讓 AI 幫你搜尋景點！輸入你的需求，我們會為你推薦最適合的景點。</p>
+                    <div class="ai-query-group">
+                        <label for="ai-query">告訴 AI 你想探索什麼</label>
+                        <textarea id="ai-query" placeholder="例如：推薦巴黎必去的 10 個景點，包含美食和博物館"></textarea>
+                    </div>
+                    <button type="button" class="ai-suggest-btn" onclick="getAISuggestions()">
+                        <i class="fas fa-magic"></i> 讓 AI 幫我搜尋景點
+                    </button>
+                    <div id="ai-loading" style="display:none;">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        AI 正在搜尋中，請稍候...
+                    </div>
+                </div>
+
+                <!-- AI 建議結果區塊 -->
+                <div id="ai-suggestions" style="display:none;">
+                    <h4><i class="fas fa-lightbulb"></i> AI 推薦景點</h4>
+                    <div class="suggestions-actions">
+                        <button type="button" class="btn-accept-all" onclick="acceptAllSuggestions()">
+                            <i class="fas fa-check-double"></i> 全部採用
+                        </button>
+                        <button type="button" class="btn-clear" onclick="clearSuggestions()">
+                            <i class="fas fa-times"></i> 清除建議
+                        </button>
+                    </div>
+                    <div id="suggestions-list"></div>
+                </div>
+
                 <div class="form-section">
                     <h3><i class="fas fa-city"></i> 城市資訊</h3>
                     <div class="form-group">
@@ -395,6 +427,7 @@
         </div>
     </div>
     
+    <script src="assets/js/ai-assistant.js"></script>
     <script>
         let attractionCount = 1;
         
